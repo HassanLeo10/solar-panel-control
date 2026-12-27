@@ -65,4 +65,4 @@ python step4_lahore.py
 
 ## About
 
-By Hassan Yousaf, B.Sc. Mechanical Engineering, UET Lahore. An AI assistant helped write the code and this page.
+By Hassan Yousaf, B.Sc. Mechanical Engineering, UET Lahore.
