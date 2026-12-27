@@ -8,6 +8,7 @@ A solar panel gives its full power at only one voltage, and that voltage moves w
 2. **`step2_pid.py`**: a PID controller that holds the panel at a chosen voltage through a boost converter.
 3. **`step3_mppt.py`**: a "perturb and observe" search that finds the best voltage as clouds pass.
 4. **`step4_lahore.py`**: a full year of Lahore sunlight and temperature.
+5. **`step5_tuning.py`**: a test of different I values in the PID controller.
 
 ## What I found
 
@@ -41,6 +42,25 @@ Holding the datasheet voltage does far worse, because a panel in the sun runs ho
 
 ![Lahore year](4_lahore_year.png)
 
+## My tuning test
+
+The controller above uses an I value of 6. In `step5_tuning.py` I kept P and D the same and tried eight I values.
+
+| I value | Overshoot | Settling time |
+| --- | --- | --- |
+| 3 | 0.0 % | 40.3 ms |
+| 6 | 0.0 % | 17.9 ms |
+| 9 | 0.0 % | 9.8 ms |
+| **12** | **0.4 %** | **5.6 ms** |
+| 15 | 2.4 % | 7.3 ms |
+| 20 | 6.9 % | 7.2 ms |
+| 21 | 7.8 % | 7.0 ms |
+| 28 | 13.5 % | 5.9 ms |
+
+A low I value is slow. A high one is fast but overshoots. The best balance was 12, which settles about three times faster than 6 with almost no overshoot. If no overshoot at all is allowed, 9 is the better choice.
+
+![Tuning test](5_tuning.png)
+
 ## Limits
 
 - This is a simulation. I have not tested it on a real panel or converter.
@@ -56,6 +76,7 @@ python step1_panel.py
 python step2_pid.py
 python step3_mppt.py
 python step4_lahore.py
+python step5_tuning.py
 ```
 
 ## Sources
