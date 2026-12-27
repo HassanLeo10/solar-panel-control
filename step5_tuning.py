@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from step2_pid import step_test
 
 P, D = 0.02, 4e-5
-I_VALUES = [9, 15, 21, 28]        # <-- choose your own values here
+I_VALUES = [3, 6, 9, 12, 15, 20, 21, 28]
 
 START, TARGET = 24.0, 26.3
 
